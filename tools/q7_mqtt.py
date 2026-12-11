@@ -25,12 +25,14 @@ async def _device():
     from roborock.devices.device_manager import UserParams, create_device_manager
     from roborock.web_api import RoborockApiClient
     saved = json.loads((BASE / "account.json").read_text(encoding="utf-8"))
-    home_id = json.loads((BASE / "device.json").read_text(encoding="utf-8"))["home_id"]
+    device_file = BASE / "device.json"
+    if device_file.exists():  # a session taken from the app log has no usable login token, only the home id
+        home_id = json.loads(device_file.read_text(encoding="utf-8"))["home_id"]
 
-    async def _saved_home_id(self, user_data):  # the login token is masked; the home id is known
-        return int(home_id)
+        async def _saved_home_id(self, user_data):
+            return int(home_id)
 
-    RoborockApiClient._get_home_id = _saved_home_id
+        RoborockApiClient._get_home_id = _saved_home_id
     session = aiohttp.ClientSession()
     manager = await create_device_manager(
         UserParams(username=saved["username"], user_data=UserData.from_dict(saved["user_data"]),
