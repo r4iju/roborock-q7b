@@ -190,7 +190,6 @@ upload off. Its README has the install steps.
 | `unpack_apkg.py` | unpack a firmware `aPKG` (SStarOta) package |
 | `q7_pwcheck.py` | check a candidate root password against the pulled shadow file |
 | `q7_wait22.py` | wait for the robot's SSH port after a restart |
-| `q7_scheme_dock.py` | show or set the dock pose in a saved map file (`scheme_data.info<map_id>`) after the dock moves |
 | `keyscan.py` | test candidates against the firmware update key's hash |
 | `elfx.py`, `armdis.py`, `armcallers.py`, `strxref.py` | static analysis of the robot's ARM binaries (capstone) |
 
