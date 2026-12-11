@@ -1,0 +1,17 @@
+
+# Roborock Q7B robot vacuum. Append to ~/.ssh/config and set HostName to the robot's address.
+# Old OpenSSH 5.6 on the robot, so legacy RSA/SHA1 algorithms are allowed for this host only.
+Host q7b roborock
+    HostName ROBOT_ADDRESS
+    User root
+    IdentityFile ~/.config/roborock-q7b/id_rsa_root
+    IdentitiesOnly yes
+    HostKeyAlias q7b
+    UserKnownHostsFile ~/.config/roborock-q7b/known_hosts
+    StrictHostKeyChecking yes
+    HostKeyAlgorithms ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+    MACs +hmac-sha1
+    ProxyCommand ~/.config/roborock-q7b/tools/q7_connect.sh %h %p
+    ConnectTimeout 30

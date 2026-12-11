@@ -1,0 +1,2 @@
+python-roborock==7.40.0  # q7_mqtt.py, q7_cloud.py
+capstone==5.0.7  # armdis.py, armcallers.py, strxref.py

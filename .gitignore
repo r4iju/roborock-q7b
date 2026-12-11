@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Robot data and secrets belong in ~/.config/roborock-q7b/, never here.
+q7.env
+root_password
+id_rsa*
+known_hosts
+account.json
+device.json
+recon-*.json
+fwinfo-raw.json
+*.bin
+*.tgz
+*.pkg
+backup/
+pulls/
+serve/
+serve.log
+fw/
+notes/

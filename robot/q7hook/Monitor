@@ -1,0 +1,15 @@
+#!/bin/sh
+# q7hook: started by S90robotManage.sh while /oem is the
+# /userdata/debug_dir/oem bind mount (S88scinit, /userdata/sys_debug_mode).
+H=/userdata/q7hook
+[ -n "$Q7HOOK_RAN" ] && exit 1
+export Q7HOOK_RAN=1
+umount -l /oem
+if grep -q ' /oem ' /proc/mounts; then
+    echo "q7hook: /oem still mounted, Monitor not started" >> $H/boot.log
+    exit 1
+fi
+if [ ! -e $H/disable ] && [ -x $H/start.sh ]; then
+    $H/start.sh </dev/null >/dev/null 2>&1 &
+fi
+exec /oem/bin/Monitor
