@@ -18,8 +18,6 @@ a separate local Git repository; never copy its contents into this one.
   through), so read tool output before it goes into chat or Git. Before each
   commit run `gitleaks protect --staged`. Exception: the public factory AP
   password `test3irobotix` is a vendor default.
-- Commit in UTC (`TZ=UTC git commit ...`) so timestamps do not show the
-  local timezone.
 - Never accept or start a firmware update, and never send `ota.*` commands.
   Firmware 03.01.70 must stay.
 - Anything that changes the robot (commands beyond the read-only list,
